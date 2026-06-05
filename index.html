@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanSys - Controle Financeiro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        .categoria {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #dee2e6;
+        }
+
+        .categoria h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .input-group {
+            margin-bottom: 10px;
+        }
+
+        .input-group label {
+            display: inline-block;
+            width: 120px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .input-group input {
+            width: calc(100% - 130px);
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+
+        button:hover {
+            background: #219a52;
+        }
+
+        .resultado {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .metrica {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .nota {
+            text-align: center;
+            font-size: 48px;
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #27ae60;
+            color: white;
+        }
+
+        .alerta {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid;
+        }
+
+        .alerta-vermelho {
+            background: #fee;
+            border-left-color: #e74c3c;
+        }
+
+        .alerta-amarelo {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+
+        .alerta-verde {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .progresso {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .barra {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .barra-preenchida {
+            height: 100%;
+            background: #27ae60;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💰 FinanSys</h1>
+    <div class="subtitle">Controle Financeiro Inteligente</div>
+
+    <div class="categoria">
+        <h3>💰 RENDA</h3>
+        <div class="input-group">
+            <label>Salário:</label>
+            <input type="number" id="salario" placeholder="Digite seu salário">
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h3>🏠 MORADIA</h3>
+        <div class="input-group">
+            <label>Água:</label>
+            <input type="number" id="agua" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label>Energia:</label>
+            <input type="number" id="energia" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label>Internet:</label>
+            <input type="number" id="wifi" placeholder="0">
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h3>🚗 TRANSPORTE</h3>
+        <div class="input-group">
+            <label>Moto:</label>
+            <input type="number" id="moto" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label>Carro:</label>
+            <input type="number" id="carro" placeholder="0">
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h3>💳 FINANCEIRO</h3>
+        <div class="input-group">
+            <label>Cartão Crédito:</label>
+            <input type="number" id="cartao" placeholder="0">
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h3>🍎 ALIMENTAÇÃO</h3>
+        <div class="input-group">
+            <label>Alimentação:</label>
+            <input type="number" id="alimentacao" placeholder="0">
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h3>🏥 SAÚDE</h3>
+        <div class="input-group">
+            <label>Saúde:</label>
+            <input type="number" id="saude" placeholder="0">
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h3>🐾 PETS</h3>
+        <div class="input-group">
+            <label>Pets:</label>
+            <input type="number" id="pets" placeholder="0">
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h3>🎬 LAZER</h3>
+        <div class="input-group">
+            <label>Lazer:</label>
+            <input type="number" id="lazer" placeholder="0">
+        </div>
+    </div>
+
+    <div class="categoria">
+        <h3>📦 OUTROS GASTOS</h3>
+        <div class="input-group">
+            <label>Outros:</label>
+            <input type="number" id="outros" placeholder="0">
+        </div>
+    </div>
+
+    <button onclick="analisar()">🔍 ANALISAR FINANÇAS</button>
+
+    <div id="resultado" class="resultado">
+        <p style="text-align: center; color: #7f8c8d;">Clique no botão acima para analisar suas finanças</p>
+    </div>
+</div>
+
+<script>
+function analisar() {
+    // Pegar todos os valores
+    let salario = parseFloat(document.getElementById('salario').value) || 0;
+    let agua = parseFloat(document.getElementById('agua').value) || 0;
+    let energia = parseFloat(document.getElementById('energia').value) || 0;
+    let wifi = parseFloat(document.getElementById('wifi').value) || 0;
+    let moto = parseFloat(document.getElementById('moto').value) || 0;
+    let carro = parseFloat(document.getElementById('carro').value) || 0;
+    let cartao = parseFloat(document.getElementById('cartao').value) || 0;
+    let alimentacao = parseFloat(document.getElementById('alimentacao').value) || 0;
+    let saude = parseFloat(document.getElementById('saude').value) || 0;
+    let pets = parseFloat(document.getElementById('pets').value) || 0;
+    let lazer = parseFloat(document.getElementById('lazer').value) || 0;
+    let outros = parseFloat(document.getElementById('outros').value) || 0;
+
+    // Validar se tem salário
+    if (salario <= 0) {
+        document.getElementById('resultado').innerHTML = `
+            <div style="background: #fee; padding: 15px; border-radius: 8px; text-align: center;">
+                <strong>⚠️ ATENÇÃO!</strong><br>
+                Por favor, informe seu salário para continuar.
+            </div>
+        `;
+        return;
+    }
+
+    // Calcular total das despesas
+    let moradia = agua + energia + wifi;
+    let transporte = moto + carro;
+    let despesas = moradia + transporte + cartao + alimentacao + saude + pets + lazer + outros;
+    let saldo = salario - despesas;
+
+    // Percentuais
+    let percMoradia = (moradia / salario) * 100;
+    let percTransporte = (transporte / salario) * 100;
+    let percCartao = (cartao / salario) * 100;
+    let percLazer = (lazer / salario) * 100;
+    let percDespesas = (despesas / salario) * 100;
+    let percEconomia = (saldo / salario) * 100;
+
+    // Calcular NOTA
+    let nota = 100;
+    if (percDespesas > 90) nota -= 40;
+    else if (percDespesas > 80) nota -= 28;
+    else if (percDespesas > 70) nota -= 18;
+    else if (percDespesas > 60) nota -= 8;
+    else if (percDespesas <= 50) nota += 5;
+
+    if (percCartao > 30) nota -= 22;
+    else if (percCartao > 20) nota -= 10;
+
+    if (percLazer > 15) nota -= 12;
+    else if (percLazer > 10) nota -= 5;
+
+    if (saldo < 0) nota = Math.min(nota, 30);
+    if (saldo > salario * 0.2) nota += 8;
+
+    nota = Math.min(100, Math.max(0, Math.floor(nota)));
+
+    // Definir cor e status da nota
+    let corNota = '#27ae60';
+    let statusNota = '';
+    if (nota >= 80) { corNota = '#27ae60'; statusNota = 'Excelente! Continue assim!'; }
+    else if (nota >= 60) { corNota = '#f39c12'; statusNota = 'Boa, mas pode melhorar'; }
+    else if (nota >= 40) { corNota = '#e67e22'; statusNota = 'Atenção! Precisa de ajustes'; }
+    else { corNota = '#e74c3c'; statusNota = 'Crítica! Reveja seus gastos URGENTE!'; }
+
+    // Lista de problemas
+    let problemas = [];
+    
+    if (moradia > 0 && percMoradia > 30) {
+        problemas.push(`🏠 MORADIA: ${percMoradia.toFixed(1)}% da renda (Ideal: até 30%) - Negocie aluguel ou reduza consumo de água/luz`);
+    }
+    
+    if (transporte > 0 && percTransporte > 15) {
+        problemas.push(`🚗 TRANSPORTE: ${percTransporte.toFixed(1)}% da renda (Ideal: até 15%) - Use transporte público ou carona`);
+    }
+    
+    if (cartao > 0 && percCartao > 30) {
+        problemas.push(`💳 CARTÃO: ${percCartao.toFixed(1)}% da renda (Ideal: até 30%) - Quite a fatura e evite parcelas`);
+    } else if (cartao > 0 && percCartao > 20) {
+        problemas.push(`💳 CARTÃO: ${percCartao.toFixed(1)}% da renda - Tente reduzir as parcelas do cartão`);
+    }
+    
+    if (lazer > 0 && percLazer > 15) {
+        problemas.push(`🎬 LAZER: ${percLazer.toFixed(1)}% da renda (Ideal: até 10%) - Corte assinaturas não usadas`);
+    } else if (lazer > 0 && percLazer > 10) {
+        problemas.push(`🎬 LAZER: ${percLazer.toFixed(1)}% da renda - Busque opções de lazer gratuitas`);
+    }
+    
+    if (saldo < 0) {
+        problemas.unshift(`💰 DÉFICIT: Você gasta R$ ${Math.abs(saldo).toFixed(2)} a mais do que ganha - CORTE GASTOS URGENTEMENTE!`);
+    }
+
+    // Dicas de economia
+    let dicas = [];
+    if (percMoradia > 25) dicas.push("🔹 Economize energia: tire aparelhos da tomada e use lâmpadas LED");
+    if (alimentacao > salario * 0.2) dicas.push("🔹 Cozinhe em casa e leve marmita para o trabalho");
+    if (cartao > 500) dicas.push("🔹 Prefira pagar à vista para evitar juros do cartão");
+    if (lazer > 300) dicas.push("🔹 Procure eventos gratuitos na sua cidade");
+    if (outros > 200) dicas.push("🔹 Revise gastos pequenos: cafés, ifood, assinaturas");
+
+    // Plano de ação
+    let planoAcao = [];
+    if (saldo < 0) planoAcao.push("1️⃣ CORTE IMEDIATO: Delivery, ifood, assinaturas de streaming e lazer");
+    if (percMoradia > 30) planoAcao.push("2️⃣ Negocie aluguel ou encontre um lugar mais barato");
+    if (percCartao > 30) planoAcao.push("3️⃣ Quite o cartão e use débito para compras do dia a dia");
+    if (percLazer > 15) planoAcao.push("4️⃣ Reduza gastos com lazer em 50% neste mês");
+    if (problemas.length === 0) planoAcao.push("✅ Parabéns! Continue assim e invista o excedente");
+
+    // Progresso para meta de 20%
+    let progressoMeta = Math.min(100, Math.max(0, (percEconomia / 20) * 100));
+
+    // Montar HTML
+    let html = `
+        <div style="margin-bottom: 20px;">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                <div class="metrica">
+                    <strong>💰 RECEITA</strong><br>
+                    <span style="font-size: 24px;">R$ ${salario.toFixed(2)}</span>
+                </div>
+                <div class="metrica">
+                    <strong>📉 DESPESAS</strong><br>
+                    <span style="font-size: 24px;">R$ ${despesas.toFixed(2)}</span>
+                </div>
+                <div class="metrica">
+                    <strong>⚖️ SALDO</strong><br>
+                    <span style="font-size: 24px; color: ${saldo >= 0 ? '#27ae60' : '#e74c3c'}">
+                        R$ ${Math.abs(saldo).toFixed(2)} ${saldo >= 0 ? '(positivo)' : '(negativo)'}
+                    </span>
+                </div>
+                <div class="metrica">
+                    <strong>📊 COMPROMETIMENTO</strong><br>
+                    <span style="font-size: 24px;">${percDespesas.toFixed(1)}%</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <div class="nota" style="background: ${corNota};">
+                ${nota}
+            </div>
+            <p><strong>Saúde Financeira: ${statusNota}</strong></p>
+        </div>
+
+        <div class="progresso">
+            <strong>🎯 META DE ECONOMIA (20% da renda)</strong>
+            <div class="barra">
+                <div class="barra-preenchida" style="width: ${progressoMeta}%"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span>💰 Economia atual: ${percEconomia >= 0 ? percEconomia.toFixed(1) : 0}%</span>
+                <span>🎯 Meta: 20%</span>
+            </div>
+        </div>
+    `;
+
+    // Mostrar problemas
+    if (problemas.length > 0) {
+        html += `<h3 style="margin: 20px 0 10px 0;">🔴 ONDE MELHORAR:</h3>`;
+        for (let p of problemas) {
+            html += `<div class="alerta alerta-vermelho">${p}</div>`;
+        }
+    }
+
+    // Mostrar dicas
+    if (dicas.length > 0) {
+        html += `<h3 style="margin: 20px 0 10px 0;">💡 DICAS PARA ECONOMIZAR:</h3>`;
+        for (let d of dicas) {
+            html += `<div class="alerta alerta-amarelo">${d}</div>`;
+        }
+    }
+
+    // Mostrar plano de ação
+    html += `<h3 style="margin: 20px 0 10px 0;">🎯 PLANO DE AÇÃO:</h3>`;
+    for (let p of planoAcao) {
+        html += `<div class="alerta alerta-verde">${p}</div>`;
+    }
+
+    // Detalhamento
+    html += `
+        <div class="progresso" style="margin-top: 20px;">
+            <strong>📊 DETALHAMENTO DOS GASTOS:</strong><br><br>
+            🏠 Moradia: R$ ${moradia.toFixed(2)} (${percMoradia.toFixed(1)}%) ${percMoradia > 30 ? '⚠️' : '✅'}<br>
+            🚗 Transporte: R$ ${transporte.toFixed(2)} (${percTransporte.toFixed(1)}%) ${percTransporte > 15 ? '⚠️' : '✅'}<br>
+            💳 Cartão: R$ ${cartao.toFixed(2)} (${percCartao.toFixed(1)}%) ${percCartao > 30 ? '⚠️' : percCartao > 20 ? '⚠️' : '✅'}<br>
+            🍎 Alimentação: R$ ${alimentacao.toFixed(2)} (${(alimentacao/salario*100).toFixed(1)}%)<br>
+            🏥 Saúde: R$ ${saude.toFixed(2)} (${(saude/salario*100).toFixed(1)}%)<br>
+            🐾 Pets: R$ ${pets.toFixed(2)} (${(pets/salario*100).toFixed(1)}%)<br>
+            🎬 Lazer: R$ ${lazer.toFixed(2)} (${percLazer.toFixed(1)}%) ${percLazer > 15 ? '⚠️' : percLazer > 10 ? '⚠️' : '✅'}<br>
+            📦 Outros: R$ ${outros.toFixed(2)} (${(outros/salario*100).toFixed(1)}%)<br>
+        </div>
+    `;
+
+    document.getElementById('resultado').innerHTML = html;
+}
+</script>
+
+</body>
+</html>
